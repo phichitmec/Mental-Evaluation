@@ -95,7 +95,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-4);
+      gap: var(--space-3);
       flex-wrap: wrap;
     }
 
@@ -132,6 +132,13 @@
       margin: 0;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
     .privacy-pill {
       display: inline-flex;
       align-items: center;
@@ -141,7 +148,7 @@
       color: var(--brand);
       background: var(--brand-soft);
       border: 1px solid var(--brand-border);
-      padding: 4px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
     }
 
@@ -267,8 +274,33 @@
       margin-top: 4px;
     }
 
-    .form-group {
+    /* Form Controls */
+    .form-section-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: var(--space-6);
+      background: var(--surface-subtle);
       margin-bottom: var(--space-6);
+    }
+
+    .form-grid-two {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    @media (min-width: 700px) {
+      .form-grid-two {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: var(--space-4);
+    }
+
+    .form-group:last-child {
+      margin-bottom: 0;
     }
 
     .form-label {
@@ -285,6 +317,14 @@
       margin-left: 2px;
     }
 
+    .optional-tag {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+
     .form-hint {
       font-size: 0.88rem;
       color: var(--muted);
@@ -294,10 +334,9 @@
 
     .text-input {
       width: 100%;
-      max-width: 480px;
       font-family: var(--font-body);
       font-size: 1rem;
-      padding: 12px 16px;
+      padding: 11px 15px;
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-sm);
       color: var(--ink);
@@ -314,6 +353,130 @@
     .text-input[aria-invalid="true"] {
       border-color: var(--error-ink);
       background: var(--error-bg);
+    }
+
+    /* Student Year Selector */
+    .year-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .year-pill {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .year-pill:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .year-pill input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .year-pill input:focus-visible + span {
+      outline: 2px solid var(--focus);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .year-pill.selected {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--brand-ink);
+      font-weight: 600;
+    }
+
+    .year-selector.invalid .year-pill {
+      border-color: var(--error-ink);
+      background: var(--error-bg);
+    }
+
+    /* Checkbox Cards (Anonymous & PDPA) */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 12px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--brand);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .pdpa-box {
+      border: 1.5px solid var(--brand-border);
+      background: var(--brand-soft);
+      border-radius: var(--radius-md);
+      padding: var(--space-4) var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+
+    .pdpa-box.invalid {
+      border-color: var(--error-ink);
+      background: var(--error-bg);
+    }
+
+    .pdpa-title {
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--brand);
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pdpa-desc {
+      font-size: 0.92rem;
+      color: var(--ink);
+      margin: 0 0 12px 0;
+    }
+
+    .pdpa-consent-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .pdpa-consent-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--brand);
+      flex-shrink: 0;
+      cursor: pointer;
     }
 
     .field-error {
@@ -343,6 +506,11 @@
       gap: 8px;
       transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
       text-decoration: none;
+    }
+
+    .btn-sm {
+      font-size: 0.86rem;
+      padding: 7px 14px;
     }
 
     .btn:active {
@@ -629,6 +797,59 @@
       flex-wrap: wrap;
     }
 
+    /* Cloud Sync Banner (Not printed / captured) */
+    .sync-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: var(--space-4);
+      font-size: 0.93rem;
+      flex-wrap: wrap;
+    }
+
+    .sync-banner.sync-sending {
+      background: var(--normal-bg);
+      border-color: var(--normal-border);
+      color: var(--normal-ink);
+    }
+
+    .sync-banner.sync-success {
+      background: var(--high-bg);
+      border-color: var(--high-border);
+      color: var(--high-ink);
+    }
+
+    .sync-banner.sync-error {
+      background: var(--low-bg);
+      border-color: var(--low-border);
+      color: var(--low-ink);
+    }
+
+    .sync-msg-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
     /* Report Toolbar & Sheet */
     .report-toolbar {
       display: flex;
@@ -698,11 +919,11 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 12px 16px;
-      min-width: 240px;
+      min-width: 250px;
     }
 
     .meta-row {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       display: flex;
       justify-content: space-between;
       gap: 12px;
@@ -1141,21 +1362,22 @@
           <p class="brand-subtitle">พลังสุขภาพจิต 3 ด้าน: อึด • ฮึด • สู้</p>
         </div>
       </div>
-      <span class="privacy-pill">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-        ประมวลผลบนอุปกรณ์ 100% ไม่เก็บข้อมูล
-      </span>
+      <div class="header-actions">
+        <span class="privacy-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          คุ้มครองข้อมูลตาม PDPA
+        </span>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- VIEW 1: INTRO & NAME INPUT -->
+    <!-- VIEW 1: INTRO, STUDENT INFO & PDPA CONSENT -->
     <section id="view-intro" class="view-section active" aria-labelledby="intro-heading">
       <div class="card">
-        <span class="hero-badge">สำหรับผู้ใหญ่อายุ 25–60 ปี</span>
+        <span class="hero-badge">สำหรับนิสิต ชั้นปีที่ 4–6</span>
         <h1 id="intro-heading" class="hero-title">แบบประเมินความเข้มแข็งทางใจ</h1>
         <p class="intro-lead">
           ความเข้มแข็งทางใจ เป็นความสามารถของบุคคลในการปรับตัวและฟื้นตัวภายหลังที่พบกับเหตุการณ์วิกฤตหรือสถานการณ์ที่ก่อให้เกิดความยากลำบาก ช่วยให้ผ่านพ้นปัญหาอุปสรรคและดำเนินชีวิตต่อไปได้
@@ -1184,26 +1406,78 @@
           <ul class="instruction-list">
             <li>แบบประเมินมีจำนวน <strong>20 ข้อ</strong> สอบถามถึงความคิด ความรู้สึก และพฤติกรรมของท่านเองในรอบ <strong>3 เดือนที่ผ่านมา</strong></li>
             <li>โปรดเลือกคำตอบที่ตรงกับความเป็นจริงของตัวท่านมากที่สุด เพื่อประโยชน์ในการพัฒนาศักยภาพของตัวท่านเอง</li>
-            <li>ข้อมูลทั้งหมดคำนวณบนเบราว์เซอร์ของท่านโดยตรง ไม่มีการส่งหรือบันทึกลงฐานข้อมูลใดๆ</li>
+            <li>เมื่อส่งคำตอบ ระบบจะแสดงกราฟแปลผลพร้อมคำแนะนำรายบุคคลทันที และบันทึกข้อมูลสถิติลงฐานข้อมูลส่วนกลางตามความยินยอมของท่าน</li>
           </ul>
         </div>
 
         <form id="start-form" novalidate>
-          <div class="form-group">
-            <label for="respondent-name" class="form-label">
-              ชื่อผู้รับการประเมิน <span class="required-mark">*</span>
+          <div class="form-section-card">
+            <div class="form-grid-two">
+              <!-- Respondent Name + Anonymous Toggle -->
+              <div class="form-group">
+                <label for="respondent-name" class="form-label">
+                  ชื่อผู้รับการประเมิน <span id="name-required-mark" class="required-mark">*</span><span id="name-optional-tag" class="optional-tag" style="display: none;">(ระบุเฉพาะสำหรับใบรายงานส่วนตัว หรือเว้นว่างได้)</span>
+                </label>
+                <input
+                  type="text"
+                  id="respondent-name"
+                  class="text-input"
+                  placeholder="ระบุชื่อ - นามสกุล หรือชื่อเล่น"
+                  autocomplete="name"
+                  maxlength="80"
+                >
+                <p id="name-error" class="field-error" role="alert">กรุณาระบุชื่อผู้รับการประเมิน หรือเลือกส่งข้อมูลแบบไม่ระบุตัวตน</p>
+
+                <label class="check-row" for="is-anonymous">
+                  <input type="checkbox" id="is-anonymous">
+                  <span>
+                    <strong>ส่งข้อมูลเข้าส่วนกลางแบบไม่ระบุตัวตน (Anonymous)</strong><br>
+                    <span style="color: var(--muted); font-size: 0.86rem;">ระบบจะบันทึกชื่อใน Google Sheet เป็นคำว่า <code>Anonymous</code> แต่ยังแสดงชื่อที่ท่านกรอกบนไฟล์ PDF/PNG ส่วนตัวของท่าน</span>
+                  </span>
+                </label>
+              </div>
+
+              <!-- Student Year -->
+              <div class="form-group">
+                <span class="form-label" id="year-group-label">
+                  ชั้นปี <span class="required-mark">*</span>
+                </span>
+                <div id="year-selector" class="year-selector" role="radiogroup" aria-labelledby="year-group-label">
+                  <label class="year-pill">
+                    <input type="radio" name="student_year" value="ปี4">
+                    <span>ปี4</span>
+                  </label>
+                  <label class="year-pill">
+                    <input type="radio" name="student_year" value="ปี5">
+                    <span>ปี5</span>
+                  </label>
+                  <label class="year-pill">
+                    <input type="radio" name="student_year" value="ปี6">
+                    <span>ปี6</span>
+                  </label>
+                </div>
+                <p id="year-error" class="field-error" role="alert">กรุณาเลือกชั้นปีก่อนเริ่มทำแบบประเมิน</p>
+                <p class="form-hint">ใช้สำหรับสรุปสถิติภาพรวมแยกตามชั้นปีใน Dashboard</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PDPA Consent -->
+          <div id="pdpa-box" class="pdpa-box">
+            <h4 class="pdpa-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              การขอความยินยอมเก็บรวบรวมและใช้ข้อมูลส่วนบุคคล (PDPA Consent)
+            </h4>
+            <p class="pdpa-desc">
+              ข้อมูลคะแนนการประเมินความเข้มแข็งทางใจรายข้อ รายด้าน และชั้นปีของท่าน จะถูกบันทึกเข้าสู่ระบบฐานข้อมูลเพื่อการวิเคราะห์สถิติภาพรวมและวางแผนส่งเสริมสุขภาวะทางใจของนิสิตเท่านั้น โดยไม่มีผลต่อการประเมินผลการเรียน และท่านสามารถเลือกส่งข้อมูลแบบไม่ระบุตัวตน (Anonymous) ได้
+            </p>
+            <label class="pdpa-consent-label" for="pdpa-consent">
+              <input type="checkbox" id="pdpa-consent" required>
+              <span>ข้าพเจ้ารับทราบวัตถุประสงค์และยินยอมให้บันทึกข้อมูลผลการประเมินตามเงื่อนไขข้างต้น <span class="required-mark">*</span></span>
             </label>
-            <input
-              type="text"
-              id="respondent-name"
-              class="text-input"
-              placeholder="ระบุชื่อ - นามสกุล หรือชื่อเล่น สำหรับแสดงในใบรายงานผล"
-              autocomplete="name"
-              maxlength="80"
-              required
-            >
-            <p id="name-error" class="field-error" role="alert">กรุณาระบุชื่อผู้รับการประเมินก่อนเริ่มทำแบบประเมิน</p>
-            <p class="form-hint">ชื่อนี้ใช้สำหรับแสดงบนหน้ารายงานผล ไฟล์ PDF และรูปภาพเท่านั้น</p>
+            <p id="pdpa-error" class="field-error" role="alert">กรุณากดให้ความยินยอมตามเงื่อนไข PDPA ก่อนเริ่มทำแบบประเมิน</p>
           </div>
 
           <button type="submit" class="btn btn-primary">
@@ -1221,7 +1495,9 @@
     <section id="view-assessment" class="view-section" aria-labelledby="step-heading">
       <div class="progress-header">
         <div class="progress-top">
-          <span class="respondent-tag">ผู้ประเมิน: <strong id="display-respondent-name">-</strong></span>
+          <span class="respondent-tag">
+            ผู้ประเมิน: <strong id="display-respondent-name">-</strong> • ชั้นปี: <strong id="display-student-year">-</strong>
+          </span>
           <span id="progress-text" class="progress-count">ตอบแล้ว 0 / 20 ข้อ</span>
         </div>
         <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="progress-bar-wrap">
@@ -1263,6 +1539,17 @@
 
     <!-- VIEW 3: REPORT & CHARTS -->
     <section id="view-result" class="view-section" aria-labelledby="report-main-title">
+      <!-- Cloud Sync Status Banner -->
+      <div id="sync-banner" class="sync-banner sync-sending no-print" role="status" aria-live="polite">
+        <div id="sync-msg-wrap" class="sync-msg-wrap">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="sync-status-text">กำลังบันทึกผลการประเมินลง Google Sheet...</span>
+        </div>
+        <button type="button" id="btn-retry-sync" class="btn btn-secondary btn-sm" style="display: none;">
+          ลองส่งข้อมูลอีกครั้ง
+        </button>
+      </div>
+
       <div class="report-toolbar no-print">
         <button type="button" id="btn-retake" class="btn btn-secondary">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1306,6 +1593,10 @@
             <div class="meta-row">
               <span class="meta-label">ชื่อผู้ประเมิน:</span>
               <span id="report-name" class="meta-val">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">ชั้นปี:</span>
+              <span id="report-year" class="meta-val">-</span>
             </div>
             <div class="meta-row">
               <span class="meta-label">วันที่ประเมิน:</span>
@@ -1390,6 +1681,13 @@
     (function () {
       'use strict';
 
+      // Google Sheet & Google Apps Script Endpoint Configuration
+      const GAS_CONFIG = {
+        spreadsheetId: '15KK8I-jbjIGj1absxHN6tmQ23HL65Q0pn4K4jY4HQ5M',
+        sheetName: 'evaluations',
+        webAppUrl: 'https://script.google.com/macros/s/AKfycbyxnutRPQBbh5n9QcSrEHEXkjWcuXNR4IinFK_Qi4l4pURiqAZAFIyQ3Lu3CDT_w0NA/exec'
+      };
+
       const OPTIONS = [
         { index: 1, label: 'ไม่จริง' },
         { index: 2, label: 'จริงบางครั้ง' },
@@ -1472,10 +1770,16 @@
       ];
 
       const state = {
+        submissionId: '',
         respondentName: '',
+        isAnonymous: false,
+        studentYear: '',
+        pdpaConsent: false,
         currentStep: 0,
         answers: {},
-        lastResults: null
+        lastResults: null,
+        lastPayload: null,
+        isSyncing: false
       };
 
       // Elements
@@ -1488,7 +1792,20 @@
       const startForm = document.getElementById('start-form');
       const nameInput = document.getElementById('respondent-name');
       const nameError = document.getElementById('name-error');
+      const nameRequiredMark = document.getElementById('name-required-mark');
+      const nameOptionalTag = document.getElementById('name-optional-tag');
+      const anonymousCheckbox = document.getElementById('is-anonymous');
+
+      const yearSelector = document.getElementById('year-selector');
+      const yearRadios = Array.from(document.querySelectorAll('input[name="student_year"]'));
+      const yearError = document.getElementById('year-error');
+
+      const pdpaBox = document.getElementById('pdpa-box');
+      const pdpaCheckbox = document.getElementById('pdpa-consent');
+      const pdpaError = document.getElementById('pdpa-error');
+
       const displayRespondentName = document.getElementById('display-respondent-name');
+      const displayStudentYear = document.getElementById('display-student-year');
       const progressText = document.getElementById('progress-text');
       const progressFill = document.getElementById('progress-fill');
       const progressBarWrap = document.getElementById('progress-bar-wrap');
@@ -1499,10 +1816,22 @@
       const btnPrev = document.getElementById('btn-prev');
       const btnNext = document.getElementById('btn-next');
 
+      const syncBanner = document.getElementById('sync-banner');
+      const syncMsgWrap = document.getElementById('sync-msg-wrap');
+      const btnRetrySync = document.getElementById('btn-retry-sync');
+
       const btnRetake = document.getElementById('btn-retake');
       const btnSaveImage = document.getElementById('btn-save-image');
       const btnSavePdf = document.getElementById('btn-save-pdf');
       const exportFeedback = document.getElementById('export-feedback');
+
+      function generateSubmissionId() {
+        const now = new Date();
+        const pad2 = function (n) { return n < 10 ? '0' + n : String(n); };
+        const datePart = String(now.getFullYear()) + pad2(now.getMonth() + 1) + pad2(now.getDate());
+        const randPart = Math.random().toString(36).slice(2, 8);
+        return 'rq-' + datePart + '-' + randPart;
+      }
 
       function showView(viewKey) {
         Object.keys(views).forEach(function (k) {
@@ -1511,9 +1840,15 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      function validateName() {
+      // Intro Form Validation
+      function getSelectedYear() {
+        const checked = yearRadios.find(function (r) { return r.checked; });
+        return checked ? checked.value : '';
+      }
+
+      function validateNameField() {
         const val = nameInput.value.trim();
-        if (!val) {
+        if (!anonymousCheckbox.checked && !val) {
           nameInput.setAttribute('aria-invalid', 'true');
           nameError.classList.add('visible');
           return false;
@@ -1523,26 +1858,89 @@
         return true;
       }
 
-      nameInput.addEventListener('input', function () {
-        if (nameInput.getAttribute('aria-invalid') === 'true') {
-          validateName();
+      function validateYearField() {
+        if (!getSelectedYear()) {
+          yearSelector.classList.add('invalid');
+          yearError.classList.add('visible');
+          return false;
+        }
+        yearSelector.classList.remove('invalid');
+        yearError.classList.remove('visible');
+        return true;
+      }
+
+      function validatePdpaField() {
+        if (!pdpaCheckbox.checked) {
+          pdpaBox.classList.add('invalid');
+          pdpaError.classList.add('visible');
+          return false;
+        }
+        pdpaBox.classList.remove('invalid');
+        pdpaError.classList.remove('visible');
+        return true;
+      }
+
+      anonymousCheckbox.addEventListener('change', function () {
+        const isAnon = anonymousCheckbox.checked;
+        nameRequiredMark.style.display = isAnon ? 'none' : 'inline';
+        nameOptionalTag.style.display = isAnon ? 'inline' : 'none';
+        if (isAnon) {
+          nameInput.setAttribute('aria-invalid', 'false');
+          nameError.classList.remove('visible');
         }
       });
 
-      nameInput.addEventListener('blur', function () {
-        if (nameInput.value.trim()) {
-          validateName();
+      nameInput.addEventListener('input', function () {
+        if (nameInput.getAttribute('aria-invalid') === 'true') {
+          validateNameField();
         }
+      });
+
+      yearRadios.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          yearRadios.forEach(function (r) {
+            r.parentElement.classList.toggle('selected', r.checked);
+          });
+          validateYearField();
+        });
+      });
+
+      pdpaCheckbox.addEventListener('change', function () {
+        validatePdpaField();
       });
 
       startForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (!validateName()) {
+        const okName = validateNameField();
+        const okYear = validateYearField();
+        const okPdpa = validatePdpaField();
+
+        if (!okName) {
           nameInput.focus();
           return;
         }
-        state.respondentName = nameInput.value.trim();
-        displayRespondentName.textContent = state.respondentName;
+        if (!okYear) {
+          yearRadios[0].focus();
+          return;
+        }
+        if (!okPdpa) {
+          pdpaCheckbox.focus();
+          return;
+        }
+
+        state.isAnonymous = anonymousCheckbox.checked;
+        const typedName = nameInput.value.trim();
+        state.respondentName = typedName || 'ผู้รับการประเมิน (ไม่ระบุชื่อ)';
+        state.studentYear = getSelectedYear();
+        state.pdpaConsent = true;
+        if (!state.submissionId) {
+          state.submissionId = generateSubmissionId();
+        }
+
+        displayRespondentName.textContent = state.isAnonymous
+          ? state.respondentName + ' (ส่งเข้าชีตแบบ Anonymous)'
+          : state.respondentName;
+        displayStudentYear.textContent = state.studentYear;
         state.currentStep = 0;
         renderAssessmentStep();
         showView('assessment');
@@ -1718,8 +2116,10 @@
           renderAssessmentStep();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
+          state.submissionId = generateSubmissionId();
           computeAndRenderResults();
           showView('result');
+          syncResultsToGoogleSheet();
         }
       });
 
@@ -1751,6 +2151,16 @@
       }
 
       function computeResults() {
+        const itemScoresMap = {};
+        const rawAnswersMap = {};
+
+        QUESTIONS.forEach(function (q) {
+          const rawVal = state.answers[q.id];
+          rawAnswersMap[String(q.id)] = rawVal;
+          const pad = q.id < 10 ? '0' + q.id : String(q.id);
+          itemScoresMap['q' + pad + '_score'] = getItemScore(q, rawVal);
+        });
+
         const dimensionResults = CATEGORIES.map(function (cat) {
           const catQuestions = QUESTIONS.filter(function (q) {
             return q.categoryId === cat.id;
@@ -1760,16 +2170,12 @@
           }, 0);
           const level = evaluateLevel(score, cat.minNormal, cat.maxNormal);
           const pct = Math.round((score / cat.maxScore) * 100);
-          const normalMinPct = Math.round((cat.minNormal / cat.maxScore) * 100);
-          const normalMaxPct = Math.round((cat.maxNormal / cat.maxScore) * 100);
 
           return {
             category: cat,
             score: score,
             level: level,
-            pct: pct,
-            normalMinPct: normalMinPct,
-            normalMaxPct: normalMaxPct
+            pct: pct
           };
         });
 
@@ -1779,13 +2185,82 @@
         const totalLevel = evaluateLevel(totalScore, 55, 69);
 
         return {
+          submissionId: state.submissionId,
           respondentName: state.respondentName,
+          sheetRespondentName: state.isAnonymous ? 'Anonymous' : state.respondentName,
+          isAnonymous: state.isAnonymous,
+          studentYear: state.studentYear,
           assessedDate: formatThaiDate(new Date()),
           dimensions: dimensionResults,
           totalScore: totalScore,
-          totalLevel: totalLevel
+          totalLevel: totalLevel,
+          rawAnswers: rawAnswersMap,
+          itemScores: itemScoresMap
         };
       }
+
+      // Google Apps Script API Sync (CORS-safe text/plain POST)
+      function setSyncUI(mode, message) {
+        syncBanner.className = 'sync-banner no-print sync-' + mode;
+        if (mode === 'sending') {
+          syncMsgWrap.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>' + message + '</span>';
+          btnRetrySync.style.display = 'none';
+        } else if (mode === 'success') {
+          syncMsgWrap.innerHTML =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+            '<span>' + message + '</span>';
+          btnRetrySync.style.display = 'none';
+        } else {
+          syncMsgWrap.innerHTML =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>' +
+            '<span>' + message + '</span>';
+          btnRetrySync.style.display = 'inline-flex';
+        }
+      }
+
+      async function syncResultsToGoogleSheet() {
+        if (!state.lastPayload || state.isSyncing) return;
+        state.isSyncing = true;
+        btnRetrySync.disabled = true;
+        setSyncUI('sending', 'กำลังบันทึกผลการประเมินลงฐานข้อมูล Google Sheet (แท็บ evaluations)...');
+
+        try {
+          const response = await fetch(GAS_CONFIG.webAppUrl, {
+            method: 'POST',
+            mode: 'cors',
+            redirect: 'follow',
+            headers: {
+              'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(state.lastPayload)
+          });
+
+          const rawText = await response.text();
+          let data = null;
+          try {
+            data = JSON.parse(rawText);
+          } catch (parseErr) {
+            data = null;
+          }
+
+          if (response.ok && data && data.status === 'success') {
+            const anonNote = state.lastPayload.isAnonymous ? ' (แบบไม่ระบุตัวตน: Anonymous)' : '';
+            setSyncUI('success', 'บันทึกข้อมูลลง Google Sheet สำเร็จแล้ว' + anonNote + ' • รหัสอ้างอิง: ' + state.lastPayload.submissionId);
+          } else {
+            const errDetail = (data && data.message) ? data.message : 'กรุณาตรวจสอบว่าวางโค้ด Code.gs และ Deploy เป็น New version (Anyone) แล้ว';
+            setSyncUI('error', 'ยังไม่ได้รับการยืนยันจาก Google Sheet: ' + errDetail);
+          }
+        } catch (err) {
+          setSyncUI('error', 'ไม่สามารถเชื่อมต่อ Google Apps Script ได้ในขณะนี้ กรุณาตรวจสอบอินเทอร์เน็ตหรือการตั้งค่าสิทธิ์ Anyone บน GAS');
+        } finally {
+          state.isSyncing = false;
+          btnRetrySync.disabled = false;
+        }
+      }
+
+      btnRetrySync.addEventListener('click', function () {
+        syncResultsToGoogleSheet();
+      });
 
       function drawRadarChart(results) {
         const canvas = document.getElementById('radar-canvas');
@@ -1811,7 +2286,6 @@
           -Math.PI / 2 + (4 * Math.PI) / 3
         ];
 
-        // Concentric guide triangles (25%, 50%, 75%, 100%)
         [0.25, 0.5, 0.75, 1].forEach(function (step) {
           ctx.beginPath();
           angles.forEach(function (ang, idx) {
@@ -1826,7 +2300,6 @@
           ctx.stroke();
         });
 
-        // Axis spokes
         angles.forEach(function (ang) {
           ctx.beginPath();
           ctx.moveTo(cx, cy);
@@ -1836,7 +2309,6 @@
           ctx.stroke();
         });
 
-        // Normal minimum threshold polygon
         ctx.beginPath();
         results.dimensions.forEach(function (dim, idx) {
           const ratio = dim.category.minNormal / dim.category.maxScore;
@@ -1852,7 +2324,6 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // User score polygon
         ctx.beginPath();
         results.dimensions.forEach(function (dim, idx) {
           const ratio = dim.score / dim.category.maxScore;
@@ -1868,7 +2339,6 @@
         ctx.lineWidth = 2.5;
         ctx.stroke();
 
-        // Data vertices & Axis labels
         const shortLabels = ['อึด (อารมณ์)', 'ฮึด (กำลังใจ)', 'สู้ (จัดการปัญหา)'];
         results.dimensions.forEach(function (dim, idx) {
           const ratio = dim.score / dim.category.maxScore;
@@ -1909,9 +2379,28 @@
       function computeAndRenderResults() {
         const res = computeResults();
         state.lastResults = res;
+        state.lastPayload = {
+          submissionId: res.submissionId,
+          pdpaConsent: true,
+          isAnonymous: res.isAnonymous,
+          respondentName: res.sheetRespondentName,
+          studentYear: res.studentYear,
+          scoreEmotional: res.dimensions[0].score,
+          levelEmotional: res.dimensions[0].level.label,
+          scoreEncouragement: res.dimensions[1].score,
+          levelEncouragement: res.dimensions[1].level.label,
+          scoreCoping: res.dimensions[2].score,
+          levelCoping: res.dimensions[2].level.label,
+          scoreTotal: res.totalScore,
+          levelTotal: res.totalLevel.label,
+          rawAnswers: res.rawAnswers,
+          itemScores: res.itemScores
+        };
+
         exportFeedback.classList.remove('visible');
 
         document.getElementById('report-name').textContent = res.respondentName;
+        document.getElementById('report-year').textContent = res.studentYear;
         document.getElementById('report-date').textContent = res.assessedDate;
         document.getElementById('overall-score-num').textContent = String(res.totalScore);
 
@@ -1940,7 +2429,6 @@
         }
         document.getElementById('overall-summary-text').textContent = summaryMsg;
 
-        // Render Horizontal Dimension Bars
         const barsContainer = document.getElementById('dimension-bars');
         barsContainer.innerHTML = '';
 
@@ -1969,7 +2457,6 @@
           barsContainer.appendChild(card);
         });
 
-        // Render Summary Table
         const tbody = document.getElementById('result-table-body');
         tbody.innerHTML = '';
 
@@ -1992,7 +2479,6 @@
           '<td><span class="status-badge badge-' + res.totalLevel.key + '">' + res.totalLevel.label + '</span></td>';
         tbody.appendChild(totalTr);
 
-        // Render Personalized Advice Cards
         const adviceContainer = document.getElementById('advice-container');
         adviceContainer.innerHTML = '';
 
@@ -2022,9 +2508,11 @@
       }
 
       btnRetake.addEventListener('click', function () {
+        state.submissionId = generateSubmissionId();
         state.answers = {};
         state.currentStep = 0;
         state.lastResults = null;
+        state.lastPayload = null;
         exportFeedback.classList.remove('visible');
         showView('intro');
       });
@@ -2058,7 +2546,7 @@
 
         ctx.fillStyle = '#475569';
         ctx.font = '22px Sarabun, sans-serif';
-        ctx.fillText('ชื่อผู้ประเมิน: ' + res.respondentName + '   |   วันที่ประเมิน: ' + res.assessedDate, 60, 125);
+        ctx.fillText('ชื่อผู้ประเมิน: ' + res.respondentName + '   |   ชั้นปี: ' + res.studentYear + '   |   วันที่: ' + res.assessedDate, 60, 125);
 
         ctx.fillStyle = '#f0fdfa';
         ctx.fillRect(60, 160, 1080, 120);
