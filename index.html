@@ -155,7 +155,7 @@
     .container {
       max-width: 960px;
       margin: 0 auto;
-      padding: var(--space-6) var(--space-4) 48px;
+      padding: var(--space-6) var(--space-4) 40px;
     }
 
     .card {
@@ -168,7 +168,7 @@
 
     @media (min-width: 640px) {
       .container {
-        padding: var(--space-8) var(--space-6) 56px;
+        padding: var(--space-8) var(--space-6) 48px;
       }
       .card {
         padding: var(--space-8);
@@ -283,15 +283,24 @@
       margin-bottom: var(--space-6);
     }
 
-    .form-grid-two {
+    .form-section-title {
+      font-size: 1.1rem;
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-row-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: var(--space-6);
+      gap: var(--space-4);
+      margin-bottom: var(--space-4);
     }
 
     @media (min-width: 700px) {
-      .form-grid-two {
-        grid-template-columns: 1.2fr 0.8fr;
+      .form-row-grid.cols-gender-age {
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: var(--space-6);
       }
     }
 
@@ -307,7 +316,7 @@
       display: block;
       font-family: var(--font-heading);
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.98rem;
       margin-bottom: var(--space-2);
       color: var(--ink);
     }
@@ -326,7 +335,7 @@
     }
 
     .form-hint {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
       margin-top: 6px;
       margin-bottom: 0;
@@ -355,14 +364,26 @@
       background: var(--error-bg);
     }
 
-    /* Student Year Selector */
-    .year-selector {
+    /* Radio Pill Selectors (Gender & Student Year) */
+    .pill-selector-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
 
-    .year-pill {
+    .pill-selector-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .pill-selector-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .choice-pill {
       position: relative;
       display: flex;
       align-items: center;
@@ -372,42 +393,57 @@
       border-radius: var(--radius-sm);
       background: var(--surface);
       font-family: var(--font-heading);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 500;
       color: var(--ink);
       cursor: pointer;
       user-select: none;
       transition: all 0.15s ease;
+      text-align: center;
     }
 
-    .year-pill:hover {
+    .choice-pill:hover {
       border-color: var(--brand);
       background: var(--brand-soft);
     }
 
-    .year-pill input {
+    .choice-pill input {
       position: absolute;
       opacity: 0;
       width: 1px;
       height: 1px;
     }
 
-    .year-pill input:focus-visible + span {
+    .choice-pill input:focus-visible + span {
       outline: 2px solid var(--focus);
       outline-offset: 3px;
       border-radius: 4px;
     }
 
-    .year-pill.selected {
+    .choice-pill.selected {
       background: var(--brand);
       border-color: var(--brand);
       color: var(--brand-ink);
       font-weight: 600;
     }
 
-    .year-selector.invalid .year-pill {
+    .invalid-group .choice-pill {
       border-color: var(--error-ink);
       background: var(--error-bg);
+    }
+
+    .year-other-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: var(--radius-sm);
+    }
+
+    .year-other-box.visible {
+      display: block;
     }
 
     /* Checkbox Cards (Anonymous & PDPA) */
@@ -509,7 +545,7 @@
     }
 
     .btn-sm {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       padding: 7px 14px;
     }
 
@@ -577,7 +613,7 @@
     }
 
     .respondent-tag {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
@@ -797,7 +833,7 @@
       flex-wrap: wrap;
     }
 
-    /* Cloud Sync Banner (Not printed / captured) */
+    /* Cloud Sync Banner */
     .sync-banner {
       display: flex;
       align-items: center;
@@ -919,11 +955,11 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 12px 16px;
-      min-width: 250px;
+      min-width: 260px;
     }
 
     .meta-row {
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       display: flex;
       justify-content: space-between;
       gap: 12px;
@@ -1374,10 +1410,10 @@
   </header>
 
   <main class="container">
-    <!-- VIEW 1: INTRO, STUDENT INFO & PDPA CONSENT -->
+    <!-- VIEW 1: INTRO, DEMOGRAPHICS & PDPA CONSENT -->
     <section id="view-intro" class="view-section active" aria-labelledby="intro-heading">
       <div class="card">
-        <span class="hero-badge">สำหรับนิสิต ชั้นปีที่ 4–6</span>
+        <span class="hero-badge">แบบประเมินพลังสุขภาพจิต (RQ)</span>
         <h1 id="intro-heading" class="hero-title">แบบประเมินความเข้มแข็งทางใจ</h1>
         <p class="intro-lead">
           ความเข้มแข็งทางใจ เป็นความสามารถของบุคคลในการปรับตัวและฟื้นตัวภายหลังที่พบกับเหตุการณ์วิกฤตหรือสถานการณ์ที่ก่อให้เกิดความยากลำบาก ช่วยให้ผ่านพ้นปัญหาอุปสรรคและดำเนินชีวิตต่อไปได้
@@ -1412,53 +1448,113 @@
 
         <form id="start-form" novalidate>
           <div class="form-section-card">
-            <div class="form-grid-two">
-              <!-- Respondent Name + Anonymous Toggle -->
+            <h3 class="form-section-title">ข้อมูลทั่วไปของผู้รับการประเมิน</h3>
+
+            <!-- Row 1: Respondent Name & Anonymous Option -->
+            <div class="form-group">
+              <label for="respondent-name" class="form-label">
+                ชื่อผู้รับการประเมิน <span id="name-required-mark" class="required-mark">*</span><span id="name-optional-tag" class="optional-tag" style="display: none;">(ระบุเฉพาะสำหรับใบรายงานส่วนตัว หรือเว้นว่างได้)</span>
+              </label>
+              <input
+                type="text"
+                id="respondent-name"
+                class="text-input"
+                placeholder="ระบุชื่อ - นามสกุล หรือชื่อเล่น"
+                autocomplete="name"
+                maxlength="80"
+              >
+              <p id="name-error" class="field-error" role="alert">กรุณาระบุชื่อผู้รับการประเมิน หรือเลือกส่งข้อมูลแบบไม่ระบุตัวตน</p>
+
+              <label class="check-row" for="is-anonymous">
+                <input type="checkbox" id="is-anonymous">
+                <span>
+                  <strong>ส่งข้อมูลเข้าส่วนกลางแบบไม่ระบุตัวตน (Anonymous)</strong><br>
+                  <span style="color: var(--muted); font-size: 0.86rem;">ระบบจะบันทึกชื่อในฐานข้อมูลเป็นคำว่า <code>Anonymous</code> แต่ยังแสดงชื่อที่ท่านกรอกบนไฟล์ PDF/PNG ส่วนตัวของท่าน</span>
+                </span>
+              </label>
+            </div>
+
+            <!-- Row 2: Gender & Age -->
+            <div class="form-row-grid cols-gender-age">
               <div class="form-group">
-                <label for="respondent-name" class="form-label">
-                  ชื่อผู้รับการประเมิน <span id="name-required-mark" class="required-mark">*</span><span id="name-optional-tag" class="optional-tag" style="display: none;">(ระบุเฉพาะสำหรับใบรายงานส่วนตัว หรือเว้นว่างได้)</span>
+                <span class="form-label" id="gender-group-label">
+                  เพศ <span class="required-mark">*</span>
+                </span>
+                <div id="gender-selector" class="pill-selector-3" role="radiogroup" aria-labelledby="gender-group-label">
+                  <label class="choice-pill">
+                    <input type="radio" name="respondent_gender" value="ชาย">
+                    <span>ชาย</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="respondent_gender" value="หญิง">
+                    <span>หญิง</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="respondent_gender" value="ไม่ระบุ">
+                    <span>ไม่ระบุ</span>
+                  </label>
+                </div>
+                <p id="gender-error" class="field-error" role="alert">กรุณาเลือกเพศ</p>
+              </div>
+
+              <div class="form-group">
+                <label for="respondent-age" class="form-label">
+                  อายุ (ปี) <span class="required-mark">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="respondent-age"
+                  class="text-input"
+                  inputmode="numeric"
+                  min="10"
+                  max="100"
+                  step="1"
+                  placeholder="เช่น 22"
+                >
+                <p id="age-error" class="field-error" role="alert">กรุณาระบุอายุเป็นตัวเลขจำนวนเต็ม (10–100 ปี)</p>
+              </div>
+            </div>
+
+            <!-- Row 3: Student Year + Conditional "อื่นๆ" Detail -->
+            <div class="form-group">
+              <span class="form-label" id="year-group-label">
+                ชั้นปี <span class="required-mark">*</span>
+              </span>
+              <div id="year-selector" class="pill-selector-4" role="radiogroup" aria-labelledby="year-group-label">
+                <label class="choice-pill">
+                  <input type="radio" name="student_year" value="ปี4">
+                  <span>ปี4</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="student_year" value="ปี5">
+                  <span>ปี5</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="student_year" value="ปี6">
+                  <span>ปี6</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="student_year" value="อื่นๆ">
+                  <span>อื่นๆ</span>
+                </label>
+              </div>
+              <p id="year-error" class="field-error" role="alert">กรุณาเลือกชั้นปีก่อนเริ่มทำแบบประเมิน</p>
+
+              <div id="year-other-box" class="year-other-box">
+                <label for="student-year-other" class="form-label" style="margin-bottom: 6px;">
+                  โปรดระบุรายละเอียดชั้นปี / สถานะเพิ่มเติม <span class="required-mark">*</span>
                 </label>
                 <input
                   type="text"
-                  id="respondent-name"
+                  id="student-year-other"
                   class="text-input"
-                  placeholder="ระบุชื่อ - นามสกุล หรือชื่อเล่น"
-                  autocomplete="name"
+                  placeholder="เช่น ปี 3, บัณฑิตศึกษา, ศิษย์เก่า, บุคลากร"
                   maxlength="80"
                 >
-                <p id="name-error" class="field-error" role="alert">กรุณาระบุชื่อผู้รับการประเมิน หรือเลือกส่งข้อมูลแบบไม่ระบุตัวตน</p>
-
-                <label class="check-row" for="is-anonymous">
-                  <input type="checkbox" id="is-anonymous">
-                  <span>
-                    <strong>ส่งข้อมูลเข้าส่วนกลางแบบไม่ระบุตัวตน (Anonymous)</strong><br>
-                    <span style="color: var(--muted); font-size: 0.86rem;">ระบบจะบันทึกชื่อใน Google Sheet เป็นคำว่า <code>Anonymous</code> แต่ยังแสดงชื่อที่ท่านกรอกบนไฟล์ PDF/PNG ส่วนตัวของท่าน</span>
-                  </span>
-                </label>
+                <p id="year-other-error" class="field-error" role="alert">กรุณาพิมพ์ระบุรายละเอียดชั้นปีเพิ่มเติม</p>
               </div>
 
-              <!-- Student Year -->
-              <div class="form-group">
-                <span class="form-label" id="year-group-label">
-                  ชั้นปี <span class="required-mark">*</span>
-                </span>
-                <div id="year-selector" class="year-selector" role="radiogroup" aria-labelledby="year-group-label">
-                  <label class="year-pill">
-                    <input type="radio" name="student_year" value="ปี4">
-                    <span>ปี4</span>
-                  </label>
-                  <label class="year-pill">
-                    <input type="radio" name="student_year" value="ปี5">
-                    <span>ปี5</span>
-                  </label>
-                  <label class="year-pill">
-                    <input type="radio" name="student_year" value="ปี6">
-                    <span>ปี6</span>
-                  </label>
-                </div>
-                <p id="year-error" class="field-error" role="alert">กรุณาเลือกชั้นปีก่อนเริ่มทำแบบประเมิน</p>
-                <p class="form-hint">ใช้สำหรับสรุปสถิติภาพรวมแยกตามชั้นปีใน Dashboard</p>
-              </div>
+              <p class="form-hint">ใช้สำหรับสรุปสถิติภาพรวมใน Dashboard</p>
             </div>
           </div>
 
@@ -1471,7 +1567,7 @@
               การขอความยินยอมเก็บรวบรวมและใช้ข้อมูลส่วนบุคคล (PDPA Consent)
             </h4>
             <p class="pdpa-desc">
-              ข้อมูลคะแนนการประเมินความเข้มแข็งทางใจรายข้อ รายด้าน และชั้นปีของท่าน จะถูกบันทึกเข้าสู่ระบบฐานข้อมูลเพื่อการวิเคราะห์สถิติภาพรวมและวางแผนส่งเสริมสุขภาวะทางใจของนิสิตเท่านั้น โดยไม่มีผลต่อการประเมินผลการเรียน และท่านสามารถเลือกส่งข้อมูลแบบไม่ระบุตัวตน (Anonymous) ได้
+              ข้อมูลคะแนนการประเมินความเข้มแข็งทางใจรายข้อ รายด้าน รวมถึงข้อมูลทั่วไป (เพศ อายุ และชั้นปี) จะถูกบันทึกเข้าสู่ระบบฐานข้อมูลเพื่อการวิเคราะห์สถิติภาพรวมและส่งเสริมสุขภาวะทางใจเท่านั้น โดยไม่มีผลต่อการประเมินผลการเรียน และท่านสามารถเลือกส่งข้อมูลแบบไม่ระบุตัวตน (Anonymous) ได้
             </p>
             <label class="pdpa-consent-label" for="pdpa-consent">
               <input type="checkbox" id="pdpa-consent" required>
@@ -1496,7 +1592,7 @@
       <div class="progress-header">
         <div class="progress-top">
           <span class="respondent-tag">
-            ผู้ประเมิน: <strong id="display-respondent-name">-</strong> • ชั้นปี: <strong id="display-student-year">-</strong>
+            ผู้ประเมิน: <strong id="display-respondent-name">-</strong> • เพศ: <strong id="display-gender">-</strong> • อายุ: <strong id="display-age">-</strong> ปี • ชั้นปี: <strong id="display-student-year">-</strong>
           </span>
           <span id="progress-text" class="progress-count">ตอบแล้ว 0 / 20 ข้อ</span>
         </div>
@@ -1523,8 +1619,7 @@
         <div class="nav-footer">
           <button type="button" id="btn-prev" class="btn btn-secondary">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
+              <polyline points="15 18 9 12 15 6"></polyline></svg>
             ย้อนกลับ
           </button>
           <button type="button" id="btn-next" class="btn btn-primary">
@@ -1543,7 +1638,7 @@
       <div id="sync-banner" class="sync-banner sync-sending no-print" role="status" aria-live="polite">
         <div id="sync-msg-wrap" class="sync-msg-wrap">
           <span class="spinner" aria-hidden="true"></span>
-          <span id="sync-status-text">กำลังบันทึกผลการประเมินลง Google Sheet...</span>
+          <span>กำลังบันทึกผลการประเมินลง Google Sheet...</span>
         </div>
         <button type="button" id="btn-retry-sync" class="btn btn-secondary btn-sm" style="display: none;">
           ลองส่งข้อมูลอีกครั้ง
@@ -1593,6 +1688,10 @@
             <div class="meta-row">
               <span class="meta-label">ชื่อผู้ประเมิน:</span>
               <span id="report-name" class="meta-val">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">เพศ / อายุ:</span>
+              <span id="report-gender-age" class="meta-val">-</span>
             </div>
             <div class="meta-row">
               <span class="meta-label">ชั้นปี:</span>
@@ -1743,7 +1842,6 @@
         lowOverall: 'คะแนนรวมพลังสุขภาพจิตของท่านต่ำกว่าเกณฑ์ปกติ ท่านสามารถเสริมสร้างความเข้มแข็งทางใจให้เพิ่มขึ้นได้ตามคำแนะนำเฉพาะด้านด้านล่าง'
       };
 
-      // Group 2 (reverse scored: 4, 3, 2, 1): questions 1, 5, 14, 15, 16
       const QUESTIONS = [
         { id: 1, categoryId: 'emotional', text: 'เรื่องไม่สบายใจเล็กน้อยทำให้ฉันว้าวุ่นใจนั่งไม่ติด', reverse: true },
         { id: 2, categoryId: 'emotional', text: 'ฉันไม่ใส่ใจคนที่หัวเราะเยาะฉัน', reverse: false },
@@ -1773,7 +1871,10 @@
         submissionId: '',
         respondentName: '',
         isAnonymous: false,
+        gender: '',
+        age: null,
         studentYear: '',
+        studentYearDetail: '',
         pdpaConsent: false,
         currentStep: 0,
         answers: {},
@@ -1796,16 +1897,29 @@
       const nameOptionalTag = document.getElementById('name-optional-tag');
       const anonymousCheckbox = document.getElementById('is-anonymous');
 
+      const genderSelector = document.getElementById('gender-selector');
+      const genderRadios = Array.from(document.querySelectorAll('input[name="respondent_gender"]'));
+      const genderError = document.getElementById('gender-error');
+
+      const ageInput = document.getElementById('respondent-age');
+      const ageError = document.getElementById('age-error');
+
       const yearSelector = document.getElementById('year-selector');
       const yearRadios = Array.from(document.querySelectorAll('input[name="student_year"]'));
       const yearError = document.getElementById('year-error');
+      const yearOtherBox = document.getElementById('year-other-box');
+      const yearOtherInput = document.getElementById('student-year-other');
+      const yearOtherError = document.getElementById('year-other-error');
 
       const pdpaBox = document.getElementById('pdpa-box');
       const pdpaCheckbox = document.getElementById('pdpa-consent');
       const pdpaError = document.getElementById('pdpa-error');
 
       const displayRespondentName = document.getElementById('display-respondent-name');
+      const displayGender = document.getElementById('display-gender');
+      const displayAge = document.getElementById('display-age');
       const displayStudentYear = document.getElementById('display-student-year');
+
       const progressText = document.getElementById('progress-text');
       const progressFill = document.getElementById('progress-fill');
       const progressBarWrap = document.getElementById('progress-bar-wrap');
@@ -1840,10 +1954,22 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // Intro Form Validation
+      // Intro Form Getters & Validation
+      function getSelectedGender() {
+        const checked = genderRadios.find(function (r) { return r.checked; });
+        return checked ? checked.value : '';
+      }
+
       function getSelectedYear() {
         const checked = yearRadios.find(function (r) { return r.checked; });
         return checked ? checked.value : '';
+      }
+
+      function getFormattedYearDisplay(yearVal, detailVal) {
+        if (yearVal === 'อื่นๆ' && detailVal) {
+          return 'อื่นๆ (' + detailVal + ')';
+        }
+        return yearVal;
       }
 
       function validateNameField() {
@@ -1858,14 +1984,53 @@
         return true;
       }
 
+      function validateGenderField() {
+        if (!getSelectedGender()) {
+          genderSelector.classList.add('invalid-group');
+          genderError.classList.add('visible');
+          return false;
+        }
+        genderSelector.classList.remove('invalid-group');
+        genderError.classList.remove('visible');
+        return true;
+      }
+
+      function validateAgeField() {
+        const raw = ageInput.value.trim();
+        const num = Number(raw);
+        if (!raw || !Number.isInteger(num) || num < 10 || num > 100) {
+          ageInput.setAttribute('aria-invalid', 'true');
+          ageError.classList.add('visible');
+          return false;
+        }
+        ageInput.setAttribute('aria-invalid', 'false');
+        ageError.classList.remove('visible');
+        return true;
+      }
+
       function validateYearField() {
-        if (!getSelectedYear()) {
-          yearSelector.classList.add('invalid');
+        const yr = getSelectedYear();
+        if (!yr) {
+          yearSelector.classList.add('invalid-group');
           yearError.classList.add('visible');
           return false;
         }
-        yearSelector.classList.remove('invalid');
+        yearSelector.classList.remove('invalid-group');
         yearError.classList.remove('visible');
+
+        if (yr === 'อื่นๆ') {
+          const detail = yearOtherInput.value.trim();
+          if (!detail) {
+            yearOtherInput.setAttribute('aria-invalid', 'true');
+            yearOtherError.classList.add('visible');
+            return false;
+          }
+          yearOtherInput.setAttribute('aria-invalid', 'false');
+          yearOtherError.classList.remove('visible');
+        } else {
+          yearOtherInput.setAttribute('aria-invalid', 'false');
+          yearOtherError.classList.remove('visible');
+        }
         return true;
       }
 
@@ -1896,13 +2061,50 @@
         }
       });
 
+      genderRadios.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          genderRadios.forEach(function (r) {
+            r.parentElement.classList.toggle('selected', r.checked);
+          });
+          validateGenderField();
+        });
+      });
+
+      ageInput.addEventListener('input', function () {
+        if (ageInput.getAttribute('aria-invalid') === 'true') {
+          validateAgeField();
+        }
+      });
+
+      ageInput.addEventListener('blur', function () {
+        if (ageInput.value.trim()) {
+          validateAgeField();
+        }
+      });
+
       yearRadios.forEach(function (radio) {
         radio.addEventListener('change', function () {
           yearRadios.forEach(function (r) {
             r.parentElement.classList.toggle('selected', r.checked);
           });
-          validateYearField();
+          const isOther = getSelectedYear() === 'อื่นๆ';
+          yearOtherBox.classList.toggle('visible', isOther);
+          yearSelector.classList.remove('invalid-group');
+          yearError.classList.remove('visible');
+
+          if (isOther) {
+            yearOtherInput.focus();
+          } else {
+            yearOtherInput.setAttribute('aria-invalid', 'false');
+            yearOtherError.classList.remove('visible');
+          }
         });
+      });
+
+      yearOtherInput.addEventListener('input', function () {
+        if (yearOtherInput.getAttribute('aria-invalid') === 'true') {
+          validateYearField();
+        }
       });
 
       pdpaCheckbox.addEventListener('change', function () {
@@ -1912,6 +2114,8 @@
       startForm.addEventListener('submit', function (e) {
         e.preventDefault();
         const okName = validateNameField();
+        const okGender = validateGenderField();
+        const okAge = validateAgeField();
         const okYear = validateYearField();
         const okPdpa = validatePdpaField();
 
@@ -1919,8 +2123,20 @@
           nameInput.focus();
           return;
         }
+        if (!okGender) {
+          genderRadios[0].focus();
+          return;
+        }
+        if (!okAge) {
+          ageInput.focus();
+          return;
+        }
         if (!okYear) {
-          yearRadios[0].focus();
+          if (getSelectedYear() === 'อื่นๆ') {
+            yearOtherInput.focus();
+          } else {
+            yearRadios[0].focus();
+          }
           return;
         }
         if (!okPdpa) {
@@ -1931,16 +2147,19 @@
         state.isAnonymous = anonymousCheckbox.checked;
         const typedName = nameInput.value.trim();
         state.respondentName = typedName || 'ผู้รับการประเมิน (ไม่ระบุชื่อ)';
+        state.gender = getSelectedGender();
+        state.age = Number(ageInput.value.trim());
         state.studentYear = getSelectedYear();
+        state.studentYearDetail = state.studentYear === 'อื่นๆ' ? yearOtherInput.value.trim() : '';
         state.pdpaConsent = true;
-        if (!state.submissionId) {
-          state.submissionId = generateSubmissionId();
-        }
 
         displayRespondentName.textContent = state.isAnonymous
-          ? state.respondentName + ' (ส่งเข้าชีตแบบ Anonymous)'
+          ? state.respondentName + ' (Anonymous)'
           : state.respondentName;
-        displayStudentYear.textContent = state.studentYear;
+        displayGender.textContent = state.gender;
+        displayAge.textContent = String(state.age);
+        displayStudentYear.textContent = getFormattedYearDisplay(state.studentYear, state.studentYearDetail);
+
         state.currentStep = 0;
         renderAssessmentStep();
         showView('assessment');
@@ -2189,7 +2408,11 @@
           respondentName: state.respondentName,
           sheetRespondentName: state.isAnonymous ? 'Anonymous' : state.respondentName,
           isAnonymous: state.isAnonymous,
+          gender: state.gender,
+          age: state.age,
           studentYear: state.studentYear,
+          studentYearDetail: state.studentYearDetail,
+          studentYearDisplay: getFormattedYearDisplay(state.studentYear, state.studentYearDetail),
           assessedDate: formatThaiDate(new Date()),
           dimensions: dimensionResults,
           totalScore: totalScore,
@@ -2247,7 +2470,7 @@
             const anonNote = state.lastPayload.isAnonymous ? ' (แบบไม่ระบุตัวตน: Anonymous)' : '';
             setSyncUI('success', 'บันทึกข้อมูลลง Google Sheet สำเร็จแล้ว' + anonNote + ' • รหัสอ้างอิง: ' + state.lastPayload.submissionId);
           } else {
-            const errDetail = (data && data.message) ? data.message : 'กรุณาตรวจสอบว่าวางโค้ด Code.gs และ Deploy เป็น New version (Anyone) แล้ว';
+            const errDetail = (data && data.message) ? data.message : 'กรุณาตรวจสอบว่าอัปเดตโค้ด Code.gs ชุดใหม่และ Deploy เป็น New version (Anyone) แล้ว';
             setSyncUI('error', 'ยังไม่ได้รับการยืนยันจาก Google Sheet: ' + errDetail);
           }
         } catch (err) {
@@ -2384,7 +2607,10 @@
           pdpaConsent: true,
           isAnonymous: res.isAnonymous,
           respondentName: res.sheetRespondentName,
+          gender: res.gender,
+          age: res.age,
           studentYear: res.studentYear,
+          studentYearDetail: res.studentYearDetail,
           scoreEmotional: res.dimensions[0].score,
           levelEmotional: res.dimensions[0].level.label,
           scoreEncouragement: res.dimensions[1].score,
@@ -2400,7 +2626,8 @@
         exportFeedback.classList.remove('visible');
 
         document.getElementById('report-name').textContent = res.respondentName;
-        document.getElementById('report-year').textContent = res.studentYear;
+        document.getElementById('report-gender-age').textContent = res.gender + ' • ' + res.age + ' ปี';
+        document.getElementById('report-year').textContent = res.studentYearDisplay;
         document.getElementById('report-date').textContent = res.assessedDate;
         document.getElementById('overall-score-num').textContent = String(res.totalScore);
 
@@ -2508,7 +2735,7 @@
       }
 
       btnRetake.addEventListener('click', function () {
-        state.submissionId = generateSubmissionId();
+        state.submissionId = '';
         state.answers = {};
         state.currentStep = 0;
         state.lastResults = null;
@@ -2545,8 +2772,12 @@
         ctx.fillText('รายงานผลการประเมินความเข้มแข็งทางใจ (พลังสุขภาพจิต)', 60, 80);
 
         ctx.fillStyle = '#475569';
-        ctx.font = '22px Sarabun, sans-serif';
-        ctx.fillText('ชื่อผู้ประเมิน: ' + res.respondentName + '   |   ชั้นปี: ' + res.studentYear + '   |   วันที่: ' + res.assessedDate, 60, 125);
+        ctx.font = '21px Sarabun, sans-serif';
+        ctx.fillText(
+          'ชื่อ: ' + res.respondentName + '  |  เพศ: ' + res.gender + '  |  อายุ: ' + res.age + ' ปี  |  ชั้นปี: ' + res.studentYearDisplay + '  |  วันที่: ' + res.assessedDate,
+          60,
+          125
+        );
 
         ctx.fillStyle = '#f0fdfa';
         ctx.fillRect(60, 160, 1080, 120);
