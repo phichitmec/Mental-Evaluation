@@ -364,7 +364,13 @@
       background: var(--error-bg);
     }
 
-    /* Radio Pill Selectors (Gender & Student Year) */
+    /* Radio Pill Selectors (Gender, Student Year & Workshop) */
+    .pill-selector-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
     .pill-selector-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1556,6 +1562,24 @@
 
               <p class="form-hint">ใช้สำหรับสรุปสถิติภาพรวมใน Dashboard</p>
             </div>
+
+            <!-- Row 4: Resilience Workshop Experience -->
+            <div class="form-group">
+              <span class="form-label" id="resilience-exp-group-label">
+                เคยเข้าร่วมโครงการ resilience workshop มาก่อนหรือไม่ <span class="required-mark">*</span>
+              </span>
+              <div id="resilience-exp-selector" class="pill-selector-2" role="radiogroup" aria-labelledby="resilience-exp-group-label">
+                <label class="choice-pill">
+                  <input type="radio" name="resilience_exp" value="เคย">
+                  <span>เคย</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="resilience_exp" value="ไม่เคย">
+                  <span>ไม่เคย</span>
+                </label>
+              </div>
+              <p id="resilience-exp-error" class="field-error" role="alert">กรุณาเลือกว่าเคยเข้าร่วมโครงการ resilience workshop มาก่อนหรือไม่</p>
+            </div>
           </div>
 
           <!-- PDPA Consent -->
@@ -1696,6 +1720,10 @@
             <div class="meta-row">
               <span class="meta-label">ชั้นปี:</span>
               <span id="report-year" class="meta-val">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Resilience Workshop:</span>
+              <span id="report-resilience-exp" class="meta-val">-</span>
             </div>
             <div class="meta-row">
               <span class="meta-label">วันที่ประเมิน:</span>
@@ -1875,6 +1903,7 @@
         age: null,
         studentYear: '',
         studentYearDetail: '',
+        resilienceExp: '',
         pdpaConsent: false,
         currentStep: 0,
         answers: {},
@@ -1910,6 +1939,10 @@
       const yearOtherBox = document.getElementById('year-other-box');
       const yearOtherInput = document.getElementById('student-year-other');
       const yearOtherError = document.getElementById('year-other-error');
+
+      const resilienceExpSelector = document.getElementById('resilience-exp-selector');
+      const resilienceExpRadios = Array.from(document.querySelectorAll('input[name="resilience_exp"]'));
+      const resilienceExpError = document.getElementById('resilience-exp-error');
 
       const pdpaBox = document.getElementById('pdpa-box');
       const pdpaCheckbox = document.getElementById('pdpa-consent');
@@ -2034,6 +2067,23 @@
         return true;
       }
 
+      function validateResilienceExpField() {
+        const checked = resilienceExpRadios.find(function (r) { return r.checked; });
+        if (!checked) {
+          resilienceExpSelector.classList.add('invalid-group');
+          resilienceExpError.classList.add('visible');
+          return false;
+        }
+        resilienceExpSelector.classList.remove('invalid-group');
+        resilienceExpError.classList.remove('visible');
+        return true;
+      }
+
+      function getSelectedResilienceExp() {
+        const checked = resilienceExpRadios.find(function (r) { return r.checked; });
+        return checked ? checked.value : '';
+      }
+
       function validatePdpaField() {
         if (!pdpaCheckbox.checked) {
           pdpaBox.classList.add('invalid');
@@ -2107,6 +2157,15 @@
         }
       });
 
+      resilienceExpRadios.forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          resilienceExpRadios.forEach(function (r) {
+            r.parentElement.classList.toggle('selected', r.checked);
+          });
+          validateResilienceExpField();
+        });
+      });
+
       pdpaCheckbox.addEventListener('change', function () {
         validatePdpaField();
       });
@@ -2117,6 +2176,7 @@
         const okGender = validateGenderField();
         const okAge = validateAgeField();
         const okYear = validateYearField();
+        const okResilienceExp = validateResilienceExpField();
         const okPdpa = validatePdpaField();
 
         if (!okName) {
@@ -2139,6 +2199,10 @@
           }
           return;
         }
+        if (!okResilienceExp) {
+          resilienceExpRadios[0].focus();
+          return;
+        }
         if (!okPdpa) {
           pdpaCheckbox.focus();
           return;
@@ -2151,6 +2215,7 @@
         state.age = Number(ageInput.value.trim());
         state.studentYear = getSelectedYear();
         state.studentYearDetail = state.studentYear === 'อื่นๆ' ? yearOtherInput.value.trim() : '';
+        state.resilienceExp = getSelectedResilienceExp();
         state.pdpaConsent = true;
 
         displayRespondentName.textContent = state.isAnonymous
@@ -2413,6 +2478,7 @@
           studentYear: state.studentYear,
           studentYearDetail: state.studentYearDetail,
           studentYearDisplay: getFormattedYearDisplay(state.studentYear, state.studentYearDetail),
+          resilienceExp: state.resilienceExp,
           assessedDate: formatThaiDate(new Date()),
           dimensions: dimensionResults,
           totalScore: totalScore,
@@ -2611,6 +2677,8 @@
           age: res.age,
           studentYear: res.studentYear,
           studentYearDetail: res.studentYearDetail,
+          resilienceExp: res.resilienceExp,
+          resilience_exp: res.resilienceExp,
           scoreEmotional: res.dimensions[0].score,
           levelEmotional: res.dimensions[0].level.label,
           scoreEncouragement: res.dimensions[1].score,
@@ -2628,6 +2696,7 @@
         document.getElementById('report-name').textContent = res.respondentName;
         document.getElementById('report-gender-age').textContent = res.gender + ' • ' + res.age + ' ปี';
         document.getElementById('report-year').textContent = res.studentYearDisplay;
+        document.getElementById('report-resilience-exp').textContent = res.resilienceExp;
         document.getElementById('report-date').textContent = res.assessedDate;
         document.getElementById('overall-score-num').textContent = String(res.totalScore);
 
